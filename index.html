@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Raya</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:'Inter',sans-serif;
+background:linear-gradient(180deg,#f8fafc,#edf2f7,#ffffff);
+overflow-x:hidden;
+color:#2d3748;
+}
+
+.page{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px 20px;
+}
+
+.hidden{display:none}
+
+h1,h2{
+font-family:'Cormorant Garamond',serif;
+font-weight:600;
+letter-spacing:.5px;
+}
+
+h1{
+font-size:clamp(2.5rem,6vw,4.5rem);
+margin-bottom:20px;
+}
+
+p{
+max-width:700px;
+line-height:1.9;
+font-size:1.05rem;
+}
+
+.glass{
+backdrop-filter:blur(15px);
+background:rgba(255,255,255,.7);
+border:1px solid rgba(255,255,255,.5);
+box-shadow:0 20px 50px rgba(0,0,0,.08);
+}
+
+.enter-btn,.close,.answers button{
+border:none;
+cursor:pointer;
+transition:.3s;
+}
+
+.enter-btn{
+margin-top:30px;
+padding:15px 40px;
+border-radius:999px;
+background:#1f2937;
+color:white;
+}
+
+.enter-btn:hover,.answers button:hover{
+transform:translateY(-3px);
+}
+
+.question-box{
+padding:40px;
+border-radius:30px;
+width:min(90%,700px);
+}
+
+.answers{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:25px;
+flex-wrap:wrap;
+}
+
+.answers button{
+padding:12px 30px;
+border-radius:999px;
+}
+
+.yes{background:#1f2937;color:white}
+.no{background:#64748b;color:white}
+
+.scroll-message{
+padding:120px 20px;
+}
+
+.popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.5);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:9999;
+}
+
+.popup-content{
+background:white;
+padding:35px;
+max-width:550px;
+border-radius:30px;
+}
+
+.close{
+margin-top:20px;
+padding:12px 25px;
+border-radius:999px;
+background:#1f2937;
+color:white;
+}
+
+/* Animations */
+.star,.particle,.cloud{
+position:fixed;
+pointer-events:none;
+}
+
+.star{
+color:#94a3b8;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.2;transform:scale(.8)}
+to{opacity:1;transform:scale(1.2)}
+}
+
+.cloud{
+color:#cbd5e1;
+font-size:24px;
+animation:moveCloud linear infinite;
+}
+
+@keyframes moveCloud{
+from{transform:translateX(-120px)}
+to{transform:translateX(calc(100vw + 120px))}
+}
+
+.particle{
+width:4px;
+height:4px;
+background:#94a3b8;
+border-radius:50%;
+animation:floatUp linear infinite;
+opacity:.4;
+}
+
+@keyframes floatUp{
+from{transform:translateY(100vh)}
+to{transform:translateY(-100px)}
+}
+
+.fadeIn{
+animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+<body>
+
+<audio id="music" src="illbethere.mp3"></audio>
+
+<div id="welcome" class="page fadeIn">
+<h1>Good Morning, Raya.</h1>
+<p>
+I made a tiny page for you.<br><br>
+Nothing important.<br>
+Just something I wanted you to see.
+</p>
+<button class="enter-btn" onclick="enterPage()">Continue</button>
+</div>
+
+<div id="main" class="page hidden">
+<div class="question-box glass fadeIn">
+<h1>Hi Raya</h1>
+<p>Did you sleep well last night?</p>
+
+<div class="answers">
+<button class="yes" onclick="showYes()">Yes</button>
+<button class="no" onclick="showNo()">No</button>
+</div>
+</div>
+
+<div class="scroll-message fadeIn">
+<h2 style="font-size:3rem;margin-bottom:20px;">A Little Note</h2>
+
+<p>
+I hope today treats you gently.
+May everything go just a little easier than yesterday.
+</p>
+
+<br><br>
+
+<p>
+If today gets a little overwhelming,
+take a deep breath,
+drink some water,
+and remember that not every day has to be perfect.
+</p>
+
+<br><br><br>
+
+<p>
+Have a good day, Raya.
+</p>
+</div>
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-content">
+<h2 id="popupTitle"></h2>
+<br>
+<p id="popupText"></p>
+<button class="close" onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<script>
+function enterPage(){
+document.getElementById('welcome').classList.add('hidden');
+document.getElementById('main').classList.remove('hidden');
+document.getElementById('music').play();
+}
+
+function showYes(){
+popup.style.display='flex';
+popupTitle.innerHTML='Glad to hear that.';
+popupText.innerHTML='Hope the sleep you got last night gives you enough energy to get through today.<br><br>Don\'t forget to have breakfast and say a little prayer before starting your day.';
+}
+
+function showNo(){
+popup.style.display='flex';
+popupTitle.innerHTML='Hmm.';
+popupText.innerHTML='That sucks.<br><br>Hope today isn\'t too exhausting for you.<br><br>I hope the sun decides not to bother you too much today, and the clouds become nature\'s umbrella wherever you go.<br><br>Take it easy, okay?';
+}
+
+function closePopup(){
+popup.style.display='none';
+}
+
+for(let i=0;i<60;i++){
+let s=document.createElement('div');
+s.className='star';
+s.innerHTML='✦';
+s.style.left=Math.random()*100+'vw';
+s.style.top=Math.random()*100+'vh';
+s.style.animationDuration=(2+Math.random()*4)+'s';
+document.body.appendChild(s);
+}
+
+for(let i=0;i<25;i++){
+let c=document.createElement('div');
+c.className='cloud';
+c.innerHTML='☁';
+c.style.top=Math.random()*100+'vh';
+c.style.animationDuration=(20+Math.random()*20)+'s';
+document.body.appendChild(c);
+}
+
+for(let i=0;i<80;i++){
+let p=document.createElement('div');
+p.className='particle';
+p.style.left=Math.random()*100+'vw';
+p.style.animationDuration=(10+Math.random()*15)+'s';
+p.style.animationDelay=Math.random()*10+'s';
+document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
